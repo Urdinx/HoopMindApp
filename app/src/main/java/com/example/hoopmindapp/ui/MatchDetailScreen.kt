@@ -9,6 +9,7 @@
 package com.example.hoopmindapp.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -27,10 +28,11 @@ data class PlayerStat(val name: String, val number: Int, val pts: Int, val reb: 
 
 @Composable
 fun MatchDetailScreen(matchId: Int, onBackClick: () -> Unit) {
-    val bgColor = Color(0xFF0D0D12)
-    val cardColor = Color(0xFF1E1E2A)
-    val orangeAccent = Color(0xFFFF7A2F)
-    val blueAccent = Color(0xFF5C4DFF)
+    val bgColor = Color(0xFF1C1C1E)
+    val cardColor = Color(0xFF28282B)
+    val outlineColor = Color(0xFF4A4A4D)
+    val orangeAccent = Color(0xFFFF6A00)
+    val blueAccent = Color(0xFF4D90FF)
 
     // 임시 더미 데이터
     val ourTeam = listOf(
@@ -53,7 +55,7 @@ fun MatchDetailScreen(matchId: Int, onBackClick: () -> Unit) {
         // 뒤로가기 및 타이틀
         Row(verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onBackClick) {
-                Text("< 뒤로", color = orangeAccent, fontSize = 16.sp)
+                Text("< 뒤로", color = Color.Gray, fontSize = 16.sp)
             }
             Spacer(modifier = Modifier.width(16.dp))
             Text("경기 세부 기록", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color.White)
@@ -61,24 +63,45 @@ fun MatchDetailScreen(matchId: Int, onBackClick: () -> Unit) {
 
         Spacer(modifier = Modifier.height(24.dp))
         // 우리 팀 스탯 테이블
-        Text("🔵 우리 팀", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = blueAccent)
+        Text("🔵 HOME", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = blueAccent)
         Spacer(modifier = Modifier.height(8.dp))
-        TeamStatTable(players = ourTeam, cardColor = cardColor)
+        TeamStatTable(players = ourTeam, cardColor = cardColor, outlineColor = outlineColor)
 
         Spacer(modifier = Modifier.height(32.dp))
         // 상대 팀 스탯 테이블
-        Text("🔴 상대 팀", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = orangeAccent)
+        Text("🔴 AWAY", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = orangeAccent)
         Spacer(modifier = Modifier.height(8.dp))
-        TeamStatTable(players = opponentTeam, cardColor = cardColor)
+        TeamStatTable(players = opponentTeam, cardColor = cardColor, outlineColor = outlineColor)
 
+        Spacer(modifier = Modifier.height(32.dp))
+
+        // AI 경기 분석 피드백
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("🤖", fontSize = 24.sp)
+            Spacer(modifier = Modifier.width(8.dp))
+            Text("AI 경기 코칭 리포트", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White)
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Card(
+            modifier = Modifier.fillMaxWidth().border(2.dp, Color(0xFF5C4DFF), RoundedCornerShape(12.dp)),
+            colors = CardDefaults.cardColors(containerColor = Color(0xFF151520)),
+            shape = RoundedCornerShape(12.dp)
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text("Gemini AI 분석 결과", color = Color(0xFF5C4DFF), fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                Spacer(modifier = Modifier.height(12.dp))
+                Text("• 7번 선수의 미드레인지 슛 감각이 매우 좋았습니다.\n• 상대 23번 선수의 돌파를 허용하는 횟수가 많았습니다. 골밑 수비 보강이 필요합니다.\n• 11번 선수의 클러치 3점 슛이 승부를 결정지었습니다. 훌륭한 팀플레이!", color = Color.LightGray, fontSize = 14.sp, lineHeight = 22.sp)
+            }
+        }
+        
         Spacer(modifier = Modifier.height(32.dp))
     }
 }
 
 @Composable
-fun TeamStatTable(players: List<PlayerStat>, cardColor: Color) {
+fun TeamStatTable(players: List<PlayerStat>, cardColor: Color, outlineColor: Color) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().border(2.dp, outlineColor, RoundedCornerShape(12.dp)),
         colors = CardDefaults.cardColors(containerColor = cardColor),
         shape = RoundedCornerShape(12.dp)
     ) {
@@ -90,7 +113,7 @@ fun TeamStatTable(players: List<PlayerStat>, cardColor: Color) {
                 Text("Reb", modifier = Modifier.weight(1f), color = Color.Gray, fontWeight = FontWeight.Bold)
                 Text("Ast", modifier = Modifier.weight(1f), color = Color.Gray, fontWeight = FontWeight.Bold)
             }
-            HorizontalDivider(color = Color.DarkGray, modifier = Modifier.padding(vertical = 8.dp))
+            HorizontalDivider(color = outlineColor, modifier = Modifier.padding(vertical = 8.dp))
 
             // 선수 리스트
             players.forEach { player ->

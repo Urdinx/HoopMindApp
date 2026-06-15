@@ -30,9 +30,10 @@ import androidx.core.content.ContextCompat
 
 @Composable
 fun AiCoachScreen() {
-    val bgColor = Color(0xFF0D0D12)
-    val cardColor = Color(0xFF1E1E2A)
-    val orangeColor = Color(0xFFFF7A2F)
+    val bgColor = Color(0xFF1C1C1E)
+    val cardColor = Color(0xFF28282B)
+    val orangeColor = Color(0xFFFF6A00)
+    val outlineColor = Color(0xFF4A4A4D)
     
     var isCameraActive by remember { mutableStateOf(false) }
     var hasCameraPermission by remember { mutableStateOf(false) }
@@ -62,7 +63,7 @@ fun AiCoachScreen() {
         Spacer(modifier = Modifier.height(8.dp))
         Text(text = "AI 퍼포먼스 코칭 ✨", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color.White)
         Spacer(modifier = Modifier.height(4.dp))
-        Text(text = "✨ AI Powered by Gemini ♊", color = Color(0xFFA259FF), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Text(text = "✨ AI Powered by Gemini ♊", color = orangeColor, fontSize = 14.sp, fontWeight = FontWeight.Bold)
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -72,7 +73,8 @@ fun AiCoachScreen() {
                 .fillMaxWidth()
                 .height(400.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(cardColor),
+                .background(cardColor)
+                .border(2.dp, orangeColor, RoundedCornerShape(16.dp)),
             contentAlignment = Alignment.Center
         ) {
             if (isCameraActive && hasCameraPermission) {

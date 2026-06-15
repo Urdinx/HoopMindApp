@@ -1,6 +1,7 @@
 package com.example.hoopmindapp.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -20,9 +21,10 @@ fun MatchHistoryScreen(
     onAiCoachClick: () -> Unit,
     onMatchClick: (Int) -> Unit
 ) {
-    val bgColor = Color(0xFF0D0D12)
-    val cardColor = Color(0xFF1E1E2A)
-    val orangeColor = Color(0xFFFF7A2F)
+    val bgColor = Color(0xFF1C1C1E)
+    val cardColor = Color(0xFF28282B)
+    val orangeColor = Color(0xFFFF6A00)
+    val outlineColor = Color(0xFF4A4A4D)
 
     Column(
         modifier = Modifier
@@ -44,9 +46,9 @@ fun MatchHistoryScreen(
 
         // Average Stats Card
         Card(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().border(2.dp, orangeColor, RoundedCornerShape(16.dp)),
             colors = CardDefaults.cardColors(containerColor = cardColor),
-            shape = RoundedCornerShape(12.dp)
+            shape = RoundedCornerShape(16.dp)
         ) {
             Row(
                 modifier = Modifier
@@ -63,11 +65,11 @@ fun MatchHistoryScreen(
         Spacer(modifier = Modifier.height(24.dp))
 
         // Match List
-        MatchCard("2026.05.16", "사직 야외 코트", 15, 5, 3, 15, onMatchClick, cardColor, orangeColor)
+        MatchCard("2026.05.16", "사직 야외 코트", 15, 5, 3, 15, onMatchClick, cardColor, orangeColor, outlineColor)
         Spacer(modifier = Modifier.height(16.dp))
-        MatchCard("2026.05.13", "동의대 농구장", 8, 10, 1, 8, onMatchClick, cardColor, orangeColor)
+        MatchCard("2026.05.13", "동의대 농구장", 8, 10, 1, 8, onMatchClick, cardColor, orangeColor, outlineColor)
         Spacer(modifier = Modifier.height(16.dp))
-        MatchCard("2026.05.10", "광안리 코트", 20, 3, 7, 20, onMatchClick, cardColor, orangeColor)
+        MatchCard("2026.05.10", "광안리 코트", 20, 3, 7, 20, onMatchClick, cardColor, orangeColor, outlineColor)
 
         Spacer(modifier = Modifier.height(32.dp))
 
@@ -80,7 +82,7 @@ fun MatchHistoryScreen(
                 .fillMaxWidth()
                 .height(60.dp)
         ) {
-            Text("📈 AI 분석 리포트 보기", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Text("📈 AI 슛폼 분석 보기", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
         }
         
         Spacer(modifier = Modifier.height(16.dp))
@@ -106,12 +108,14 @@ fun MatchCard(
     totalPts: Int,
     onMatchClick: (Int) -> Unit,
     cardColor: Color,
-    orangeColor: Color
+    orangeColor: Color,
+    outlineColor: Color
 ) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onMatchClick(1) }, // Dummy ID for now
+            .clickable { onMatchClick(1) }
+            .border(1.dp, outlineColor, RoundedCornerShape(12.dp)),
         colors = CardDefaults.cardColors(containerColor = cardColor),
         shape = RoundedCornerShape(12.dp)
     ) {
@@ -132,7 +136,7 @@ fun MatchCard(
                 }
             }
             
-            HorizontalDivider(color = Color.DarkGray, modifier = Modifier.padding(vertical = 12.dp))
+            HorizontalDivider(color = outlineColor, modifier = Modifier.padding(vertical = 12.dp))
             
             Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                 SmallStatColumn(pts.toString(), "득점")
